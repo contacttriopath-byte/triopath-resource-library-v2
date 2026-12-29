@@ -1,0 +1,52 @@
+TRIOPATH CAREERS RESOURCE LIBRARY — BOOK PROFILES & FILTERS
+==========================================================
+Baseline: supplied Triopath-frontend-feat-integration.zip source snapshot.
+This patch supersedes the earlier Category Filter-only patch. Apply just
+this package to the original baseline or reconcile it against the latest
+deployed branch. No production deployment has occurred.
+
+FEATURES
+* Real cover image per each of the 50 catalog PDFs, rendered from the
+  original document's first page. Optimized local JPEGs, lazy loading.
+* Public resource cards with category, description, level, page count,
+  and existing Preview/Download. Click the title or cover to open the
+  book's detail profile. The address receives ?book=<public resource ID>
+  so the book profile can be opened directly after the live catalog loads.
+* About this resource: substantive description, audience, learning outcomes,
+  level, pages, language, and suggested pace grounded in the guide itself.
+* Seven agreed category filters, dynamic published counts, search across
+  description/category/title, type filter, existing sort and pagination.
+* Existing admin-uploaded records are still the only source of publication.
+  Covers and supplementary metadata enrich matching published PDF titles and
+  categories; there are no fake, duplicate or bundled public resource rows.
+* Rich fallback for the prior brief descriptions. Later custom nonempty admin
+  descriptions take priority. Existing legacy Career-Growth-Roadmap is
+  retained under Other resources; its original preview/download still work.
+* Future non-catalog PDFs retain the existing thumbnail/icon fallback;
+  automatic server-side cover generation is a recommended later feature.
+
+DEPLOY
+1. Verify the actual live frontend branch and review this patch:
+      git apply --check Triopath_Resource_Library_V2.patch
+      git apply Triopath_Resource_Library_V2.patch
+   If later changes conflict, merge rather than overwrite. The updated
+   source files/assets are included in updated/ as a reference.
+2. Use the locked frontend dependencies, then:
+      npm run typecheck
+      npm test -- --runInBand features/resources
+      npm run build
+3. Deploy via the existing site's authorized pipeline.
+4. Visit /resources and verify on mobile/desktop:
+   - 50 new books plus the prior published roadmap after upload completion.
+   - Category counts 7, 16, 4, 6, 13, 3, 1 (additional existing resources
+     may create other categories or increase totals).
+   - Real covers, rich descriptions, shareable profile, Preview and Download.
+   - Category + search + type + pagination, and no draft resources.
+
+TESTING
+Pure TypeScript catalog/metadata logic was tested against all 50 manifest
+records, including cover paths, enriched descriptions, custom description
+precedence and category counts. All 50 JPEGs were generated and verified.
+Git binary patch applies cleanly to the supplied baseline. React/Jest
+test cases are included; full UI tests and Next.js build haven't been run
+because the original project's dependencies were not installed here.
